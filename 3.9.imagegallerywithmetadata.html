@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Array of image objects
+const galleryImages = [
+    { src: "https://example.com/image1.jpg", alt: "Mountain view", tags: ["nature", "landscape"] },
+    { src: "https://example.com/image2.jpg", alt: "City skyline", tags: ["city", "architecture"] },
+    { src: "https://example.com/image3.jpg", alt: "Forest trail", tags: ["nature", "trees"] },
+    { src: "https://example.com/image4.jpg", alt: "Beach sunset", tags: ["nature", "sunset"] }
+];
+
+// 1. Display alt text of each image
+console.log("Image descriptions:");
+galleryImages.forEach(image => console.log(image.alt));
+
+// 2. Filter images by a specific tag ("nature")
+const natureImages = galleryImages.filter(image => image.tags.includes("nature"));
+console.log("Images with 'nature' tag:", natureImages);
+
+// 3. Map to get array of image URLs (src)
+const imageSrcArray = galleryImages.map(image => image.src);
+console.log("All image URLs:", imageSrcArray);
+
+    </script>
+</body>
+</html>

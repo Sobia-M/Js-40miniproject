@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic List</title>
+  <style>
+    li {
+      margin: 5px 0;
+    }
+    button.remove-btn {
+      margin-left: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <input type="text" id="itemInput" placeholder="Enter new item">
+  <button id="addBtn">Add Item</button>
+
+  <ul id="itemList"></ul>
+
+  <script>
+    // 1. Get references
+    const itemInput = document.getElementById("itemInput");
+    const addBtn = document.getElementById("addBtn");
+    const itemList = document.getElementById("itemList");
+
+    // 2. Add Item Logic
+    addBtn.addEventListener("click", () => {
+      const itemText = itemInput.value.trim();
+      if (itemText === "") return; // Ignore empty input
+
+      // Create new <li> element
+      const li = document.createElement("li");
+      li.textContent = itemText;
+
+      // Create Remove button
+      const removeBtn = document.createElement("button");
+      removeBtn.textContent = "Remove";
+      removeBtn.className = "remove-btn";
+
+      // Add click event to remove the <li>
+      removeBtn.addEventListener("click", () => {
+        itemList.removeChild(li);
+      });
+
+      // Append Remove button to <li>
+      li.appendChild(removeBtn);
+
+      // Append <li> to <ul>
+      itemList.appendChild(li);
+
+      // Clear input field
+      itemInput.value = "";
+      itemInput.focus();
+    });
+  </script>
+
+</body>
+</html>

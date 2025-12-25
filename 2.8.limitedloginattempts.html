@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Constants and variables
+const maxAttempts = 3;
+const correctPassword = "secret";
+let attemptsMade = 0;
+let loginSuccess = false;
+
+// Login loop
+while (attemptsMade < maxAttempts) {
+    let userInput = prompt("Enter your password:");
+    
+    if (userInput === correctPassword) {
+        console.log("Login Successful!");
+        loginSuccess = true;
+        break; // exit the loop
+    } else {
+        console.log(
+            "Incorrect password. Attempts left: " + (maxAttempts - attemptsMade - 1)
+        );
+        attemptsMade++;
+    }
+}
+
+// After loop check
+if (!loginSuccess) {
+    console.log("Too many failed attempts. Account locked.");
+}
+
+    </script>
+</body>
+</html>

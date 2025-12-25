@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character Counter</title>
+  <style>
+    textarea {
+      width: 300px;
+      height: 100px;
+      margin-bottom: 10px;
+      padding: 5px;
+    }
+    p {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <textarea id="textInput" placeholder="Type something..."></textarea>
+  <p id="charCount">0 characters</p>
+
+  <script>
+    // 1. Get references
+    const textInput = document.getElementById("textInput");
+    const charCount = document.getElementById("charCount");
+
+    // 2. Add keyup event listener
+    textInput.addEventListener("keyup", () => {
+      // 3. Get current value and its length
+      const length = textInput.value.length;
+
+      // Update count paragraph
+      charCount.textContent = `${length} character${length !== 1 ? "s" : ""}`;
+    });
+  </script>
+
+</body>
+</html>

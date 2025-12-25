@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Validation</title>
+  <style>
+    input {
+      width: 250px;
+      padding: 5px;
+      margin-bottom: 5px;
+    }
+    p {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="emailForm">
+    <input type="email" id="emailInput" placeholder="Enter your email">
+    <p id="errorMsg"></p>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    // 1. Get references
+    const emailInput = document.getElementById("emailInput");
+    const errorMsg = document.getElementById("errorMsg");
+    const emailForm = document.getElementById("emailForm");
+
+    // 2. Keyup event for real-time validation
+    emailInput.addEventListener("keyup", () => {
+      const value = emailInput.value.trim();
+      if (value.includes("@") && value.includes(".")) {
+        errorMsg.textContent = ""; // valid email
+      } else {
+        errorMsg.textContent = "Please enter a valid email address.";
+      }
+    });
+
+    // 4. Optional: Form submit validation
+    emailForm.addEventListener("submit", (event) => {
+      event.preventDefault(); // prevent default submission
+      const value = emailInput.value.trim();
+      if (value.includes("@") && value.includes(".")) {
+        alert("Form submitted successfully!");
+      } else {
+        errorMsg.textContent = "Please enter a valid email address.";
+      }
+    });
+  </script>
+
+</body>
+</html>

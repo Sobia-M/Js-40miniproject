@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // String to Number
+let strNum = "42";
+let convertedNumber = Number(strNum);
+console.log(convertedNumber, typeof convertedNumber); 
+// 42 "number"
+
+// Number to String
+let num = 123;
+let convertedString = String(num);
+console.log(convertedString, typeof convertedString); 
+// "123" "string"
+
+// Explicit Boolean conversions
+console.log(Boolean(1));         // true  → non-zero number
+console.log(Boolean(0));         // false → zero
+console.log(Boolean(""));        // false → empty string
+console.log(Boolean("hello"));   // true  → non-empty string
+console.log(Boolean(null));      // false → null
+console.log(Boolean(undefined)); // false → undefined
+
+    </script>
+</body>
+</html>

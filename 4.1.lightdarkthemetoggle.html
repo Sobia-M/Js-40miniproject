@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light/Dark Theme Toggle</title>
+  <style>
+    /* Light theme styles */
+    .light-theme {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    /* Dark theme styles */
+    .dark-theme {
+      background-color: #1e1e1e;
+      color: #ffffff;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="light-theme">
+  <button id="themeToggleBtn">Toggle Theme</button>
+
+  <script>
+    // 1. Get references
+    const body = document.body;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+
+    // 2. Add click event listener
+    themeToggleBtn.addEventListener("click", () => {
+      // 3. Toggle between light and dark classes
+      body.classList.toggle("light-theme");
+      body.classList.toggle("dark-theme");
+    });
+  </script>
+</body>
+</html>

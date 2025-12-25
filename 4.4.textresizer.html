@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Font Size Adjuster</title>
+  <style>
+    p {
+      font-size: 16px;
+      margin: 20px 0;
+    }
+    button {
+      padding: 8px 16px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <p id="textParagraph">This is a sample paragraph. Adjust my font size!</p>
+
+  <button id="increaseBtn">Increase Font</button>
+  <button id="decreaseBtn">Decrease Font</button>
+
+  <script>
+    // 1. Get references
+    const paragraph = document.getElementById("textParagraph");
+    const increaseBtn = document.getElementById("increaseBtn");
+    const decreaseBtn = document.getElementById("decreaseBtn");
+
+    // 2. Initialize font size
+    let currentFontSize = 16;
+
+    // 3. Increase button logic
+    increaseBtn.addEventListener("click", () => {
+      currentFontSize += 2;
+      paragraph.style.fontSize = currentFontSize + "px";
+    });
+
+    // 4. Decrease button logic
+    decreaseBtn.addEventListener("click", () => {
+      if (currentFontSize > 10) {
+        currentFontSize -= 2;
+        paragraph.style.fontSize = currentFontSize + "px";
+      }
+    });
+  </script>
+
+</body>
+</html>

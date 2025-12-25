@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Array of customer reviews
+const customerReviews = [
+    { id: 1, customerName: "Alice", rating: 5, comment: "Excellent product!" },
+    { id: 2, customerName: "Bob", rating: 4, comment: "Good quality, but delivery was slow." },
+    { id: 3, customerName: "Charlie", rating: 5, comment: "Loved it! Fast delivery." },
+    { id: 4, customerName: "Diana", rating: 3, comment: "Average experience." }
+];
+
+// 1. Get all 5-star reviews
+const fiveStarReviews = customerReviews.filter(review => review.rating === 5);
+console.log("5-Star Reviews:", fiveStarReviews);
+
+// 2. Calculate average rating
+const totalRating = customerReviews.reduce((sum, review) => sum + review.rating, 0);
+const averageRating = totalRating / customerReviews.length;
+console.log("Average Rating:", averageRating.toFixed(2));
+
+// 3. Log each customer's name and comment
+console.log("Customer Comments:");
+customerReviews.forEach(review => {
+    console.log(`${review.customerName}: ${review.comment}`);
+});
+
+// 4. Check if any comment mentions "delivery"
+const keyword = "delivery";
+const hasKeyword = customerReviews.some(review => review.comment.toLowerCase().includes(keyword.toLowerCase()));
+console.log(`Any review mentions "${keyword}"?`, hasKeyword);
+
+    </script>
+</body>
+</html>

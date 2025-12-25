@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Blog post object
+const blogPost = {
+    title: "Learning JavaScript",
+    author: "Alice Johnson",
+    content: "JavaScript is a versatile programming language...",
+    tags: ["JavaScript", "Programming", "Web"],
+    comments: [],
+    isPublished: true,
+
+    // Method to add a comment
+    addComment: function(user, text) {
+        this.comments.push({ user: user, text: text });
+    },
+
+    // Method to get tags as a comma-separated string
+    getTagsAsString: function() {
+        return this.tags.join(", ");
+    }
+};
+
+// Add comments
+blogPost.addComment("Bob", "Great article!");
+blogPost.addComment("Charlie", "Very helpful, thanks!");
+
+// Display tags as string
+console.log("Tags:", blogPost.getTagsAsString());
+
+// Convert the entire object to JSON string
+const blogPostJSON = JSON.stringify(blogPost, null, 2); // formatted for readability
+console.log("Blog Post JSON:\n", blogPostJSON);
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Initialize empty to-do list
+let todoList = [];
+
+while (true) {
+    // Ask user for action
+    let action = prompt(
+        'Enter an action: "add", "list", "remove", or "quit"'
+    );
+
+    if (action === null) {
+        // User pressed Cancel
+        break;
+    }
+
+    action = action.toLowerCase();
+
+    switch (action) {
+        case "add":
+            let task = prompt("Enter the task to add:");
+            if (task) {
+                todoList.push(task);
+                console.log(`Task added: "${task}"`);
+            } else {
+                console.log("No task entered.");
+            }
+            break;
+
+        case "list":
+            if (todoList.length === 0) {
+                console.log("Your to-do list is empty.");
+            } else {
+                console.log("To-Do List:");
+                todoList.forEach((item, index) => {
+                    console.log(`${index + 1}. ${item}`);
+                });
+            }
+            break;
+
+        case "remove":
+            if (todoList.length === 0) {
+                console.log("Your to-do list is empty. Nothing to remove.");
+                break;
+            }
+            let indexStr = prompt("Enter the number of the task to remove:");
+            let index = Number(indexStr) - 1;
+
+            if (!isNaN(index) && index >= 0 && index < todoList.length) {
+                const removed = todoList.splice(index, 1);
+                console.log(`Removed task: "${removed[0]}"`);
+            } else {
+                console.log("Invalid task number.");
+            }
+            break;
+
+        case "quit":
+            console.log("Exiting to-do list. Goodbye!");
+            break;
+
+        default:
+            console.log('Invalid action. Please enter "add", "list", "remove", or "quit".');
+            break;
+    }
+
+    if (action === "quit") {
+        break;
+    }
+}
+
+    </script>
+</body>
+</html>

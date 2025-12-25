@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Create user profile object
+const userProfile = {
+    firstName: "Alice",
+    lastName: "Johnson",
+    email: "alice@example.com",
+    age: 28,
+    address: {
+        street: "123 Main St",
+        city: "New York",
+        zip: "10001"
+    }
+};
+
+// Access properties
+console.log("Full Name:", userProfile.firstName + " " + userProfile.lastName); // dot notation
+console.log("City:", userProfile["address"]["city"]); // bracket notation
+
+// Add a new property
+userProfile.phoneNumber = "123-456-7890";
+console.log("Phone Number added:", userProfile.phoneNumber);
+
+// Delete a property
+delete userProfile.age;
+console.log("After deleting age:", userProfile);
+
+// Update a property
+userProfile.email = "alice.johnson@newdomain.com";
+console.log("Updated Email:", userProfile.email);
+
+// Add a method
+userProfile.getGreeting = function() {
+    return `Hello, ${this.firstName} ${this.lastName}!`;
+};
+
+// Call the method
+console.log(userProfile.getGreeting());
+
+    </script>
+</body>
+</html>

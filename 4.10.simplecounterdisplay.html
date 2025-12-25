@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter</title>
+  <style>
+    #counterDisplay {
+      font-size: 24px;
+      margin: 20px;
+      display: inline-block;
+      width: 50px;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div>
+    <button id="decrementBtn">Decrement</button>
+    <span id="counterDisplay">0</span>
+    <button id="incrementBtn">Increment</button>
+  </div>
+
+  <script>
+    // 2. Get references
+    const counterDisplay = document.getElementById("counterDisplay");
+    const incrementBtn = document.getElementById("incrementBtn");
+    const decrementBtn = document.getElementById("decrementBtn");
+
+    // 3. Initialize count
+    let count = 0;
+
+    // 4. Display initial count
+    counterDisplay.textContent = count;
+
+    // 5. Increment button logic
+    incrementBtn.addEventListener("click", () => {
+      count++;
+      counterDisplay.textContent = count;
+    });
+
+    // 6. Decrement button logic
+    decrementBtn.addEventListener("click", () => {
+      if (count > 0) {
+        count--;
+        counterDisplay.textContent = count;
+      }
+    });
+  </script>
+
+</body>
+</html>

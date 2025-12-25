@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 1. JavaScript object (array of objects)
+const products = [
+    { id: 1, name: "Laptop", price: 1200 },
+    { id: 2, name: "Headphones", price: 150 }
+];
+
+// Convert JavaScript object/array to JSON string
+const productsJSON = JSON.stringify(products);
+console.log("JSON String:", productsJSON);
+console.log("Type:", typeof productsJSON); // string
+
+// 2. JSON string
+const jsonText = '{"course":"JS Basics","duration":"30 days"}';
+
+// Convert JSON string to JavaScript object
+const courseObj = JSON.parse(jsonText);
+console.log("Parsed Object:", courseObj);
+console.log("Course Name:", courseObj.course);
+
+    </script>
+</body>
+</html>

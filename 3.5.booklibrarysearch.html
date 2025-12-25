@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Library array of book objects
+const library = [
+    {
+        title: "JavaScript Essentials",
+        author: "John Smith",
+        genre: "Programming",
+        keywords: ["JS", "Web", "Coding"]
+    },
+    {
+        title: "Learn Python",
+        author: "Alice Brown",
+        genre: "Programming",
+        keywords: ["Python", "Coding", "Data"]
+    },
+    {
+        title: "Mystery of the Old House",
+        author: "Eve White",
+        genre: "Mystery",
+        keywords: ["Detective", "Crime", "Suspense"]
+    },
+    {
+        title: "Cooking 101",
+        author: "Mary Johnson",
+        genre: "Cooking",
+        keywords: ["Recipes", "Food", "Kitchen"]
+    }
+];
+
+// 1. Search by title or author
+const searchTerm = "JavaScript";
+const searchResults1 = library.filter(
+    book =>
+        book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        book.author.toLowerCase().includes(searchTerm.toLowerCase())
+);
+console.log(`Books matching title/author "${searchTerm}":`, searchResults1);
+
+// 2. Search by genre
+const genreSearch = "Programming";
+const searchResults2 = library.filter(book => book.genre === genreSearch);
+console.log(`Books in genre "${genreSearch}":`, searchResults2);
+
+// 3. Search by keyword
+const keywordSearch = "Coding";
+const searchResults3 = library.filter(book => book.keywords.includes(keywordSearch));
+console.log(`Books with keyword "${keywordSearch}":`, searchResults3);
+
+    </script>
+</body>
+</html>

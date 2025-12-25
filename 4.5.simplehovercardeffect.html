@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Hover Effect</title>
+  <style>
+    /* Default card style */
+    .card {
+      width: 200px;
+      height: 150px;
+      background-color: #f0f0f0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 50px auto;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    /* Hovered state */
+    .hovered-card {
+      background-color: #4caf50;
+      color: #fff;
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="card" class="card">Hover over me!</div>
+
+  <script>
+    // 1. Get reference to the card
+    const card = document.getElementById("card");
+
+    // 2. Add mouseover event
+    card.addEventListener("mouseover", () => {
+      card.classList.add("hovered-card");
+    });
+
+    // 3. Add mouseout event
+    card.addEventListener("mouseout", () => {
+      card.classList.remove("hovered-card");
+    });
+  </script>
+
+</body>
+</html>

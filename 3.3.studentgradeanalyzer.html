@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Array of student objects
+const students = [
+    { name: "Alice", grades: [85, 90, 78] },
+    { name: "Bob", grades: [70, 75, 80] },
+    { name: "Charlie", grades: [95, 88, 92] },
+    { name: "Diana", grades: [60, 65, 70] }
+];
+
+// 1. Calculate average grade for each student
+const studentsWithAverage = students.map(student => {
+    const total = student.grades.reduce((sum, grade) => sum + grade, 0);
+    const averageGrade = total / student.grades.length;
+    return { name: student.name, averageGrade: averageGrade };
+});
+
+console.log("Students with average grades:", studentsWithAverage);
+
+// 2. Filter students with average grade above 80
+const topStudents = studentsWithAverage.filter(student => student.averageGrade > 80);
+console.log("Students with average grade above 80:", topStudents);
+
+// 3. Print each student's name and number of grades
+console.log("Number of grades per student:");
+students.forEach(student => {
+    console.log(`${student.name}: ${student.grades.length} grades`);
+});
+
+    </script>
+</body>
+</html>

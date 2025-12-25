@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Declare variables
+let numString = "10";
+let numNumber = 10;
+
+// Loose equality (==) → compares values, ignores type
+console.log(numString == numNumber);   // true
+
+// Strict equality (===) → compares both value and type
+console.log(numString === numNumber);  // false
+// Explanation: "10" (string) is converted to number 10 in ==
+// but === does NOT do type conversion, so string !== number
+
+
+// Compare 0 and false
+console.log(0 == false);    // true
+console.log(0 === false);   // false
+// Explanation: 
+// In loose equality (==), false is converted to 0 → values match
+// In strict equality (===), 0 is a number and false is a boolean → types differ
+
+    </script>
+</body>
+</html>

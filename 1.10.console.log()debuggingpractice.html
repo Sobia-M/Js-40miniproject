@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log("Script started");
+
+// Initial variables
+let balance = 100;
+let withdrawAmount = 30;
+
+console.log("Initial balance:", balance);
+console.log("Withdraw amount:", withdrawAmount);
+
+// Operation: subtract amount
+balance = balance - withdrawAmount;
+console.log("Balance after withdrawal:", balance);
+
+// Comparison
+let isBalancePositive = balance > 0;
+console.log("Is balance positive?", isBalancePositive);
+
+// Conditional flow
+if (isBalancePositive) {
+    console.log("Flow: Balance is sufficient");
+} else {
+    console.log("Flow: Balance is insufficient");
+}
+
+// Another operation
+balance += 50;
+console.log("Balance after deposit:", balance);
+
+// Final comparison
+console.log("Final check - balance >= 100 ?", balance >= 100);
+
+console.log("Script ended");
+
+    </script>
+</body>
+</html>

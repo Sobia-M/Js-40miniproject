@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Slider</title>
+  <style>
+    img {
+      width: 300px;
+      height: 200px;
+      display: block;
+      margin: 20px auto;
+      object-fit: cover;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .controls {
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <img id="sliderImage" src="images/img1.jpg" alt="Slider Image">
+  
+  <div class="controls">
+    <button id="prevBtn">Previous</button>
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <script>
+    // 1. Array of image URLs
+    const images = [
+      "images\img1.jpg",
+      "images\img2.jpg",
+      "images\img3.jpg",
+      "images\img4.jpg"
+    ];
+
+    // 2. Get references
+    const sliderImage = document.getElementById("sliderImage");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    // 3. Initialize current index
+    let currentImageIndex = 0;
+
+    // 4. Next button logic
+    nextBtn.addEventListener("click", () => {
+      currentImageIndex++;
+      if (currentImageIndex >= images.length) {
+        currentImageIndex = 0; // loop back to first image
+      }
+      sliderImage.setAttribute("src", images[currentImageIndex]);
+    });
+
+    // 5. Previous button logic
+    prevBtn.addEventListener("click", () => {
+      currentImageIndex--;
+      if (currentImageIndex < 0) {
+        currentImageIndex = images.length - 1; // loop to last image
+      }
+      sliderImage.setAttribute("src", images[currentImageIndex]);
+    });
+  </script>
+
+</body>
+</html>

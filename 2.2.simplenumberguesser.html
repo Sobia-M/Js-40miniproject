@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Set the correct number
+const correctNumber = 7;
+
+// Start an infinite loop
+while (true) {
+    // Ask the user to guess
+    let guess = Number(prompt("Guess a number:"));
+
+    // Check the guess
+    if (guess === correctNumber) {
+        console.log("Congratulations! You guessed it!");
+        break; // exit the loop
+    } else {
+        console.log("Wrong guess, try again!");
+    }
+}
+
+    </script>
+</body>
+</html>

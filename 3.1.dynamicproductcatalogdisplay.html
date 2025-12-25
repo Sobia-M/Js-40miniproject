@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Array of product objects
+const products = [
+    { id: 1, name: "Laptop", price: 1200, category: "Electronics" },
+    { id: 2, name: "Shirt", price: 30, category: "Clothing" },
+    { id: 3, name: "Headphones", price: 150, category: "Electronics" },
+    { id: 4, name: "Shoes", price: 80, category: "Clothing" },
+    { id: 5, name: "Smartphone", price: 900, category: "Electronics" }
+];
+
+// 1. Use forEach to display formatted product details
+products.forEach(product => {
+    console.log(`ID: ${product.id}, Name: ${product.name}, Price: $${product.price}`);
+});
+
+// 2. Use map to create an array of product names
+const productNames = products.map(product => product.name);
+console.log("Product Names:", productNames);
+
+// 3. Use filter to get products from the "Electronics" category
+const electronicsProducts = products.filter(product => product.category === "Electronics");
+console.log("Electronics Products:", electronicsProducts);
+
+    </script>
+</body>
+</html>

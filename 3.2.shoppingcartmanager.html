@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Start with an empty cart
+let cart = [];
+
+// 1. Add items to the cart
+cart.push({ name: "Laptop", price: 1200, quantity: 1 });
+cart.push({ name: "Shoes", price: 80, quantity: 2 });
+cart.push({ name: "Headphones", price: 150, quantity: 1 });
+
+console.log("Cart after adding items:");
+cart.forEach(item => console.log(item));
+
+// 2. Remove last item using pop()
+const removedItem = cart.pop();
+console.log("Removed last item:", removedItem);
+
+// 3. Remove a specific item by name ("Shoes")
+const itemIndex = cart.findIndex(item => item.name === "Shoes");
+if (itemIndex !== -1) {
+    const removedSpecific = cart.splice(itemIndex, 1);
+    console.log("Removed specific item:", removedSpecific[0]);
+}
+
+// 4. Calculate total price (price * quantity)
+const totalPrice = cart.reduce((total, item) => total + item.price * item.quantity, 0);
+console.log("Total price of items in cart:", totalPrice);
+
+// 5. Display current cart items
+console.log("Current cart items:");
+cart.forEach(item => console.log(item));
+
+    </script>
+</body>
+</html>

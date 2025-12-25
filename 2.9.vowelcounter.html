@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // Function to count vowels
+function countVowels(text) {
+    // Convert to lowercase
+    text = text.toLowerCase();
+    
+    // Initialize count
+    let vowelCount = 0;
+    
+    // Iterate through each character
+    for (const char of text) {
+        // Check if character is a vowel
+        if (char === "a" || char === "e" || char === "i" || char === "o" || char === "u") {
+            vowelCount++;
+        }
+    }
+    
+    return vowelCount;
+}
+
+// Example usage
+let sampleText = "Hello World!";
+console.log(`Number of vowels in "${sampleText}":`, countVowels(sampleText)); 
+// Output: 3
+
+    </script>
+</body>
+</html>
